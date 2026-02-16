@@ -17,134 +17,144 @@
 <p class="p1">&lt;head&gt;</p>
 <p class="p1"><span class="Apple-converted-space">    </span>&lt;meta charset="UTF-8"&gt;</p>
 <p class="p1"><span class="Apple-converted-space">    </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;title&gt;Jepara Furniture Manager&lt;/title&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;script src="https://cdn.tailwindcss.com"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;title&gt;Furniture SKU &amp; Label Station&lt;/title&gt;</p>
 <p class="p1"><span class="Apple-converted-space">    </span>&lt;script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* General Styling */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>body { font-family: 'Segoe UI', sans-serif; background: #f8fafc; padding: 20px; color: #1e293b; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.container { display: flex; gap: 30px; max-width: 1200px; margin: 0 auto; flex-wrap: wrap; }</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.generator-card, .history-card { background: white; padding: 2rem; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.generator-card { flex: 1; min-width: 320px; height: fit-content; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.history-card { flex: 2; min-width: 450px; }</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.form-group { margin-bottom: 12px; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>label { display: block; font-weight: 600; margin-bottom: 5px; font-size: 0.85rem; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>select, input { width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; }</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>button { cursor: pointer; border-radius: 6px; font-weight: bold; border: none; transition: 0.2s; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.btn-main { width: 100%; background: #2563eb; color: white; padding: 12px; margin-top: 10px; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.btn-print { background: #6366f1; color: white; padding: 5px 10px; font-size: 0.75rem; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.btn-download { background: #059669; color: white; padding: 10px 15px; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>table { width: 100%; border-collapse: collapse; margin-top: 20px; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>th { background: #f1f5f9; text-align: left; padding: 10px; border-bottom: 2px solid #e2e8f0; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>td { padding: 10px; border-bottom: 1px solid #e2e8f0; font-family: monospace; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* PRINT STYLING - This only triggers when printing */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>@media print {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>body * { visibility: hidden; } /* Hide everything */</p>
+<p class="p1"><span class="Apple-converted-space">            </span>#print-area, #print-area * { visibility: visible; } /* Show only the label */</p>
+<p class="p1"><span class="Apple-converted-space">            </span>#print-area {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>position: absolute;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>left: 0; top: 0;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>width: 2in; /* Standard label size */</p>
+<p class="p1"><span class="Apple-converted-space">                </span>height: 2in;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>text-align: center;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>border: 1px solid #ccc;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>padding: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>flex-direction: column;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>align-items: center;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>justify-content: center;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>.no-print { display: none; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>#print-area { display: none; } /* Hidden on the web page */</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/style&gt;</p>
 <p class="p1">&lt;/head&gt;</p>
-<p class="p1">&lt;body class="bg-gray-50 min-h-screen p-6"&gt;</p>
+<p class="p1">&lt;body&gt;</p>
 <p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="max-w-4xl mx-auto bg-white shadow-sm border border-gray-200 rounded-lg overflow-hidden"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="bg-slate-900 p-6"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;h1 class="text-xl font-medium text-white"&gt;Jepara Furniture Inventory Tool&lt;/h1&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;p class="text-slate-400 text-sm mt-1"&gt;Generate SKU and WhatsApp QR codes for tags&lt;/p&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1">&lt;div id="print-area"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="print-qr"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="print-sku" style="font-size: 14pt; font-weight: bold; font-family: monospace; margin-top: 5px;"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div style="font-size: 8pt; margin-top: 2px;"&gt;Handmade Furniture Co.&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
 <p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="p-6 grid grid-cols-1 md:grid-cols-2 gap-10"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="space-y-5"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;label class="block text-xs font-semibold text-gray-400 uppercase tracking-wider"&gt;WhatsApp Number&lt;/label&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;input type="text" id="phone" value="628123456789" class="mt-1 block w-full border-gray-300 rounded p-2 border focus:outline-none focus:border-blue-500"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;label class="block text-xs font-semibold text-gray-400 uppercase tracking-wider"&gt;Product Name&lt;/label&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;input type="text" id="prodName" value="Teak Dining Chair" class="mt-1 block w-full border-gray-300 rounded p-2 border focus:outline-none focus:border-blue-500"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="grid grid-cols-2 gap-4"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>&lt;label class="block text-xs font-semibold text-gray-400 uppercase tracking-wider"&gt;Environment&lt;/label&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>&lt;select id="env" class="mt-1 block w-full border-gray-300 rounded p-2 border bg-white cursor-pointer"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                            </span>&lt;option value="I"&gt;Indoor&lt;/option&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                            </span>&lt;option value="O"&gt;Outdoor&lt;/option&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/select&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>&lt;label class="block text-xs font-semibold text-gray-400 uppercase tracking-wider"&gt;Category&lt;/label&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>&lt;select id="cat" class="mt-1 block w-full border-gray-300 rounded p-2 border bg-white cursor-pointer"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                            </span>&lt;option value="CH"&gt;Chair&lt;/option&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                            </span>&lt;option value="DT"&gt;Dining Table&lt;/option&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                            </span>&lt;option value="SF"&gt;Sofa&lt;/option&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                            </span>&lt;option value="BD"&gt;Bed&lt;/option&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                            </span>&lt;option value="CB"&gt;Cabinet&lt;/option&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/select&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="grid grid-cols-2 gap-4"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>&lt;label class="block text-xs font-semibold text-gray-400 uppercase tracking-wider"&gt;Wood Type&lt;/label&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>&lt;select id="wood" class="mt-1 block w-full border-gray-300 rounded p-2 border bg-white cursor-pointer"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                            </span>&lt;option value="TK"&gt;Teak&lt;/option&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                            </span>&lt;option value="MH"&gt;Mahogany&lt;/option&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                            </span>&lt;option value="SN"&gt;Sonokeling&lt;/option&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                            </span>&lt;option value="MP"&gt;Mindi&lt;/option&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/select&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>&lt;label class="block text-xs font-semibold text-gray-400 uppercase tracking-wider"&gt;Finish&lt;/label&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>&lt;select id="fin" class="mt-1 block w-full border-gray-300 rounded p-2 border bg-white cursor-pointer"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                            </span>&lt;option value="TO"&gt;Teak Oil&lt;/option&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                            </span>&lt;option value="WL"&gt;Walnut&lt;/option&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                            </span>&lt;option value="NC"&gt;NC Lacquer&lt;/option&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                            </span>&lt;option value="UF"&gt;Unfinished&lt;/option&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/select&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="pt-2"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;button onclick="updateDisplay()" class="w-full bg-slate-800 text-white font-semibold py-3 rounded hover:bg-slate-700 transition duration-200"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>Update Preview</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="flex flex-col items-center justify-center bg-gray-50 rounded-lg p-6 border border-gray-100"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;div id="tag" class="bg-white p-10 w-80 shadow-sm border border-gray-300 text-center"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h2 class="text-sm tracking-[0.3em] font-light uppercase text-gray-400 mb-6"&gt;Furniture Tag&lt;/h2&gt;</p>
-<p class="p2"><span class="Apple-converted-space">                    </span></p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="border-t border-b border-gray-100 py-6 mb-6"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>&lt;p id="displayItem" class="text-xl font-semibold text-gray-800"&gt;&lt;/p&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>&lt;p id="displaySku" class="text-xs text-blue-500 mt-2 font-mono tracking-widest uppercase"&gt;&lt;/p&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div id="qrcode" class="flex justify-center mb-6"&gt;&lt;/div&gt;</p>
-<p class="p2"><span class="Apple-converted-space">                    </span></p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p class="text-[10px] text-gray-400 uppercase tracking-[0.2em]"&gt;Scan for Inquiry&lt;/p&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
-<p class="p2"><span class="Apple-converted-space">                </span></p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;button onclick="window.print()" class="mt-6 text-gray-400 text-xs uppercase tracking-widest hover:text-slate-900 transition border-b border-transparent hover:border-slate-900"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>Print Tag</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1">&lt;div class="container"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="generator-card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h2&gt;Generate SKU&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="form-group"&gt;&lt;label&gt;Category&lt;/label&gt;&lt;select id="cat"&gt;&lt;option value="CHR"&gt;Chair&lt;/option&gt;&lt;option value="TBL"&gt;Table&lt;/option&gt;&lt;option value="SFA"&gt;Sofa&lt;/option&gt;&lt;/select&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="form-group"&gt;&lt;label&gt;Material&lt;/label&gt;&lt;select id="mat"&gt;&lt;option value="WD"&gt;Wood&lt;/option&gt;&lt;option value="MTL"&gt;Metal&lt;/option&gt;&lt;option value="LR"&gt;Leather&lt;/option&gt;&lt;/select&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="form-group"&gt;&lt;label&gt;Color&lt;/label&gt;&lt;select id="col"&gt;&lt;option value="OAK"&gt;Oak&lt;/option&gt;&lt;option value="BLK"&gt;Black&lt;/option&gt;&lt;option value="WAL"&gt;Walnut&lt;/option&gt;&lt;/select&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="form-group"&gt;&lt;label&gt;Serial&lt;/label&gt;&lt;input type="number" id="ser" value="1"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button class="btn-main" onclick="processNewSKU()"&gt;Add to Inventory&lt;/button&gt;</p>
 <p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
 <p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;script&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>function updateDisplay() {</p>
-<p class="p1"><span class="Apple-converted-space">            </span>// Get data from inputs</p>
-<p class="p1"><span class="Apple-converted-space">            </span>const env = document.getElementById('env').value;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>const cat = document.getElementById('cat').value;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>const wood = document.getElementById('wood').value;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>const fin = document.getElementById('fin').value;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>const name = document.getElementById('prodName').value;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>const phone = document.getElementById('phone').value;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="history-card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h2&gt;Batch History&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div style="display: flex; gap: 10px;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;button class="btn-download" onclick="downloadCSV()"&gt;Export CSV&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;button onclick="clearHistory()" style="background:#ef4444; color:white; padding:10px;"&gt;Clear&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;table id="sku-table"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;thead&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;th&gt;SKU&lt;/th&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;th&gt;Date&lt;/th&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;th&gt;Action&lt;/th&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/thead&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;tbody&gt;&lt;/tbody&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/table&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
 <p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">            </span>// Generate clean SKU</p>
-<p class="p1"><span class="Apple-converted-space">            </span>const sku = env + cat + "001" + wood + fin;</p>
-<p class="p2"><span class="Apple-converted-space">            </span></p>
-<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('displaySku').innerText = sku;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('displayItem').innerText = name;</p>
+<p class="p1">&lt;script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let skuHistory = [];</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const printQr = new QRCode(document.getElementById("print-qr"), { width: 100, height: 100 });</p>
 <p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">            </span>// Create WhatsApp Link</p>
-<p class="p1"><span class="Apple-converted-space">            </span>const message = encodeURIComponent("Hi, I'm interested in the " + name + " SKU " + sku);</p>
-<p class="p1"><span class="Apple-converted-space">            </span>const waLink = "https://wa.me/" + phone + "?text=" + message;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">            </span>// Update QR Code</p>
-<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById("qrcode").innerHTML = "";</p>
-<p class="p1"><span class="Apple-converted-space">            </span>new QRCode(document.getElementById("qrcode"), {</p>
-<p class="p1"><span class="Apple-converted-space">                </span>text: waLink,</p>
-<p class="p1"><span class="Apple-converted-space">                </span>width: 150,</p>
-<p class="p1"><span class="Apple-converted-space">                </span>height: 150,</p>
-<p class="p1"><span class="Apple-converted-space">                </span>colorDark : "#1e293b", // Slate 800</p>
-<p class="p1"><span class="Apple-converted-space">                </span>colorLight : "#ffffff",</p>
-<p class="p1"><span class="Apple-converted-space">                </span>correctLevel : QRCode.CorrectLevel.H</p>
-<p class="p1"><span class="Apple-converted-space">            </span>});</p>
-<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>function processNewSKU() {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const c = document.getElementById('cat').value;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const m = document.getElementById('mat').value;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const o = document.getElementById('col').value;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const s = document.getElementById('ser').value.padStart(3, '0');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const sku = `${c}-${m}-${o}-${s}`.toUpperCase();</p>
 <p class="p2"><span class="Apple-converted-space">        </span></p>
-<p class="p1"><span class="Apple-converted-space">        </span>// Initialize on load</p>
-<p class="p1"><span class="Apple-converted-space">        </span>updateDisplay();</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>skuHistory.push({ sku: sku, date: new Date().toLocaleDateString() });</p>
+<p class="p1"><span class="Apple-converted-space">        </span>renderTable();</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Setup print area and immediately print for convenience</p>
+<p class="p1"><span class="Apple-converted-space">        </span>printLabel(sku);</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('ser').value = parseInt(s) + 1;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function renderTable() {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const tbody = document.querySelector("#sku-table tbody");</p>
+<p class="p1"><span class="Apple-converted-space">        </span>tbody.innerHTML = "";</p>
+<p class="p1"><span class="Apple-converted-space">        </span>skuHistory.slice().reverse().forEach((item, index) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>let row = `&lt;tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;td&gt;&lt;strong&gt;${item.sku}&lt;/strong&gt;&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;td&gt;${item.date}&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;td&gt;&lt;button class="btn-print" onclick="printLabel('${item.sku}')"&gt;Print Label&lt;/button&gt;&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/tr&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>tbody.innerHTML += row;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function printLabel(sku) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Update the hidden print area</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('print-sku').innerText = sku;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>printQr.makeCode(sku);</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Open Print Dialog</p>
+<p class="p1"><span class="Apple-converted-space">        </span>setTimeout(() =&gt; { window.print(); }, 200);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function downloadCSV() {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let csv = "SKU,Date\n" + skuHistory.map(r =&gt; `${r.sku},${r.date}`).join("\n");</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const blob = new Blob([csv], { type: 'text/csv' });</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const url = window.URL.createObjectURL(blob);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const a = document.createElement('a');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>a.setAttribute('href', url);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>a.setAttribute('download', 'furniture_inventory.csv');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>a.click();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function clearHistory() { if(confirm("Clear history?")) { skuHistory=[]; renderTable(); } }</p>
+<p class="p1">&lt;/script&gt;</p>
 <p class="p2"><br></p>
 <p class="p1">&lt;/body&gt;</p>
 <p class="p1">&lt;/html&gt;</p>
